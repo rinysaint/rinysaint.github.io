@@ -87,7 +87,7 @@ const getScript = url => new Promise((resolve, reject) => {
   isHome: false,
   isHighlightShrink: false,
   isToc: false,
-  postUpdate: '2023-11-21 03:20:32'
+  postUpdate: '2026-11-28 17:25:27'
 }</script><noscript><style type="text/css">
   #nav {
     opacity: 1
@@ -160,8 +160,8 @@ if (asideStatus !== undefined) {
             <script src="/js/Meting.min.js"></script>            <meting-js id="6771987564" server="netease" type="playlist" order="random" autoplay="true" preload="auto" list-folded="" fixed="true"></meting-js></div></nav><div id="post-info"><h1 class="post-title">hexo d部署到个人服务器git仓库上</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2019-09-28T12:10:33.000Z" title="undefined 2019-09-28 20:10:33">2019-09-28</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/Hexo/">Hexo</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><p>本篇前置条件：<br>1 个人服务器已安装git，则可创建git仓库，参考<a href="/post/c4bcdb47.html">/post/c4bcdb47.html</a><br>2 本地PC机已安装node，hexo，参考对应官方网站手册即可</p>
 <p>以下为具体步骤：<br>第一步：服务端创建对应git仓库：hexo-blog.git</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">cd /home/git </span><br><span class="line">su - git （因我的git账户名为git，需切换权限）</span><br><span class="line">mkdir hexo-blog.git</span><br><span class="line">cd hexo-blog.git</span><br><span class="line">git --bare init</span><br></pre></td></tr></table></figure>
-<p>则此时git地址为：<a href="mailto:&#x67;&#105;&#116;&#64;&#49;&#50;&#55;&#46;&#49;&#46;&#x31;&#46;&#x31;">&#x67;&#105;&#116;&#64;&#49;&#50;&#55;&#46;&#49;&#46;&#x31;&#46;&#x31;</a>:/home/git/hexo-blog.git<br>git 为您的账号<br>127.1.1.1 为您的服务器ip<br>/home/git/hexo-blog.git 为仓库目录</p>
-<p>可以在本地PC验证服务端git仓库有效性：<br>git clone <a href="mailto:&#x67;&#x69;&#x74;&#x40;&#x31;&#50;&#x37;&#46;&#49;&#46;&#49;&#46;&#x31;">&#x67;&#x69;&#x74;&#x40;&#x31;&#50;&#x37;&#46;&#49;&#46;&#49;&#46;&#x31;</a>:/home/git/hexo-blog.git</p>
+<p>则此时git地址为：<a href="mailto:&#103;&#105;&#x74;&#64;&#x31;&#50;&#x37;&#46;&#x31;&#x2e;&#49;&#x2e;&#49;">&#103;&#105;&#x74;&#64;&#x31;&#50;&#x37;&#46;&#x31;&#x2e;&#49;&#x2e;&#49;</a>:/home/git/hexo-blog.git<br>git 为您的账号<br>127.1.1.1 为您的服务器ip<br>/home/git/hexo-blog.git 为仓库目录</p>
+<p>可以在本地PC验证服务端git仓库有效性：<br>git clone <a href="mailto:&#103;&#105;&#x74;&#64;&#x31;&#x32;&#x37;&#46;&#49;&#x2e;&#x31;&#46;&#49;">&#103;&#105;&#x74;&#64;&#x31;&#x32;&#x37;&#46;&#49;&#x2e;&#x31;&#46;&#49;</a>:/home/git/hexo-blog.git</p>
 <p>第二步：本地PC端 安装hexo-deployer-git，并配置hexo项目的 _config.yml 文件</p>
 <p>hexo项目中安装hexo-deployer-git：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">npm install hexo-deployer-git –save</span><br></pre></td></tr></table></figure>
