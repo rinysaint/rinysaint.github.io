@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="zh-CN" data-theme="light"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 参与证明黎曼猜想：1737 万行代码通过形式化验证 | 君子兰萧宇的博客</title><meta name="keywords" content="人工智能,AI,黎曼猜想"><meta name="author" content="萧宇"><meta name="copyright" content="萧宇"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#ffffff"><meta http-equiv="Cache-Control" content="no-transform"><meta http-equiv="Cache-Control" content="no-siteapp"><meta name="description" content="AI 参与证明黎曼猜想：1737 万行代码通过形式化验证 11 月 20 日，Anthropic 数学家 Levent Alpöge 宣布与 Claude 合作完成黎曼猜想及广义黎曼猜想的形式化证明。几天后，这套证明通过了社区的独立验证。  图1：AI 正在参与前沿数学研究  一、发生了什么事情要从 11 月 20 日说起。当天，Alpöge 在个人网站宣布，他与 Claude 合作完成了黎曼猜想"><link rel="shortcut icon" href="/img/favicon.png"><link rel="canonical" href="http://aichn.cn/post/18941"><link rel="preconnect" href="//cdn.jsdelivr.net"/><link rel="preconnect" href="//fonts.googleapis.com" crossorigin=""/><link rel="preconnect" href="//busuanzi.ibruce.info"/><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free/css/all.min.css" media="print" onload="this.media='all'"><link rel="stylesheet" href="/css/APlayer.min.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Titillium+Web&amp;display=swap" media="print" onload="this.media='all'"><script>var GLOBAL_CONFIG = { 
+  root: '/',
+  algolia: undefined,
+  localSearch: {"path":"search.xml","languages":{"hits_empty":"找不到您查询的内容：${query}"}},
+  translate: undefined,
+  noticeOutdate: undefined,
+  highlight: {"plugin":"highlighjs","highlightCopy":true,"highlightLang":true},
+  copy: {
+    success: '复制成功',
+    error: '复制错误',
+    noSupport: '浏览器不支持'
+  },
+  relativeDate: {
+    homepage: false,
+    post: false
+  },
+  runtime: '',
+  date_suffix: {
+    just: '刚刚',
+    min: '分钟前',
+    hour: '小时前',
+    day: '天前',
+    month: '个月前'
+  },
+  copyright: undefined,
+  lightbox: 'fancybox',
+  Snackbar: undefined,
+  source: {
+    jQuery: 'https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js',
+    justifiedGallery: {
+      js: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/js/jquery.justifiedGallery.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/justifiedGallery/dist/css/justifiedGallery.min.css'
+    },
+    fancybox: {
+      js: 'https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.js',
+      css: 'https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.css'
+    }
+  },
+  isPhotoFigcaption: false,
+  islazyload: false,
+  isanchor: false
+};
+
+var saveToLocal = {
+  set: function setWithExpiry(key, value, ttl) {
+    const now = new Date()
+    const expiryDay = ttl * 86400000
+    const item = {
+      value: value,
+      expiry: now.getTime() + expiryDay,
+    }
+    localStorage.setItem(key, JSON.stringify(item))
+  },
+
+  get: function getWithExpiry(key) {
+    const itemStr = localStorage.getItem(key)
+
+    if (!itemStr) {
+      return undefined
+    }
+    const item = JSON.parse(itemStr)
+    const now = new Date()
+
+    if (now.getTime() > item.expiry) {
+      localStorage.removeItem(key)
+      return undefined
+    }
+    return item.value
+  }
+}
+
+// https://stackoverflow.com/questions/16839698/jquery-getscript-alternative-in-native-javascript
+const getScript = url => new Promise((resolve, reject) => {
+  const script = document.createElement('script')
+  script.src = url
+  script.async = true
+  script.onerror = reject
+  script.onload = script.onreadystatechange = function() {
+    const loadState = this.readyState
+    if (loadState && loadState !== 'loaded' && loadState !== 'complete') return
+    script.onload = script.onreadystatechange = null
+    resolve()
+  }
+  document.head.appendChild(script)
+})</script><script id="config_change">var GLOBAL_CONFIG_SITE = { 
+  isPost: true,
+  isHome: false,
+  isHighlightShrink: false,
+  isToc: true,
+  postUpdate: '2026-11-30 10:07:28'
+}</script><noscript><style type="text/css">
+  #nav {
+    opacity: 1
+  }
+  .justified-gallery img {
+    opacity: 1
+  }
+
+  #recent-posts time,
+  #post-meta time {
+    display: inline !important
+  }
+</style></noscript><script>(function () {  window.activateDarkMode = function () {
+    document.documentElement.setAttribute('data-theme', 'dark')
+    if (document.querySelector('meta[name="theme-color"]') !== null) {
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0d0d0d')
+    }
+  }
+  window.activateLightMode = function () {
+    document.documentElement.setAttribute('data-theme', 'light')
+   if (document.querySelector('meta[name="theme-color"]') !== null) {
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', '#ffffff')
+    }
+  }
+  const autoChangeMode = 'false'
+  const t = saveToLocal.get('theme')
+  if (autoChangeMode === '1') {
+    const isDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches
+    const isLightMode = window.matchMedia('(prefers-color-scheme: light)').matches
+    const isNotSpecified = window.matchMedia('(prefers-color-scheme: no-preference)').matches
+    const hasNoSupport = !isDarkMode && !isLightMode && !isNotSpecified
+    if (t === undefined) {
+      if (isLightMode) activateLightMode()
+      else if (isDarkMode) activateDarkMode()
+      else if (isNotSpecified || hasNoSupport) {
+        const now = new Date()
+        const hour = now.getHours()
+        const isNight = hour <= 6 || hour >= 18
+        isNight ? activateDarkMode() : activateLightMode()
+      }
+      window.matchMedia('(prefers-color-scheme: dark)').addListener(function (e) {
+        if (saveToLocal.get('theme') === undefined) {
+          e.matches ? activateDarkMode() : activateLightMode()
+        }
+      })
+    } else if (t === 'light') activateLightMode()
+    else activateDarkMode()
+  } else if (autoChangeMode === '2') {
+    const now = new Date()
+    const hour = now.getHours()
+    const isNight = hour <= 6 || hour >= 18
+    if (t === undefined) isNight ? activateDarkMode() : activateLightMode()
+    else if (t === 'light') activateLightMode()
+    else activateDarkMode()
+  } else {
+    if (t === 'dark') activateDarkMode()
+    else if (t === 'light') activateLightMode()
+  }const asideStatus = saveToLocal.get('aside-status')
+if (asideStatus !== undefined) {
+   if (asideStatus === 'hide') {
+     document.documentElement.classList.add('hide-aside')
+   } else {
+     document.documentElement.classList.remove('hide-aside')
+   }
+}})()</script><!-- hexo injector head_end start -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.12.0/dist/katex.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/hexo-math@4.0.0/dist/style.css">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 5.3.0"></head><body><div id="sidebar"><div id="menu-mask"></div><div id="sidebar-menus"><div class="author-avatar"><img class="avatar-img" src="/img/avatar.jpg" onerror="onerror=null;src='/img/friend_404.gif'" alt="avatar"/></div><div class="site-data"><div class="data-item is-center"><div class="data-item-link"><a href="/archives/"><div class="headline">文章</div><div class="length-num">166</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/tags/"><div class="headline">标签</div><div class="length-num">91</div></a></div></div><div class="data-item is-center"><div class="data-item-link"><a href="/categories/"><div class="headline">分类</div><div class="length-num">35</div></a></div></div></div><hr/><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 文章</span></a></li><li><a class="site-page" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="http://xiao.aichn.cn"><span> 论坛</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div></div></div><div class="post" id="body-wrap"><header class="post-bg" id="page-header" style="background-image: url(/../images/AI%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/v2-cf20f915f36b3692a99d3dd74f551029_r.jpg)"><nav id="nav"><span id="blog_name"><a id="site-name" href="/">君子兰萧宇的博客</a></span><div id="menus"><div id="search-button"><a class="site-page social-icon search"><i class="fas fa-search fa-fw"></i><span> 搜索</span></a></div><div class="menus_items"><div class="menus_item"><a class="site-page" href="/"><i class="fa-fw fa fa-home"></i><span> 主页</span></a></div><div class="menus_item"><a class="site-page" href="javascript:void(0);"><i class="fa-fw fa fa-graduation-cap"></i><span> 博文</span><i class="fas fa-chevron-down expand"></i></a><ul class="menus_item_child"><li><a class="site-page" href="/archives/"><i class="fa-fw fa fa-folder-open"></i><span> 文章</span></a></li><li><a class="site-page" href="/categories/"><i class="fa-fw fa fa-archive"></i><span> 分类</span></a></li><li><a class="site-page" href="/tags/"><i class="fa-fw fa fa-tags"></i><span> 标签</span></a></li></ul></div><div class="menus_item"><a class="site-page" target="_blank" rel="noopener" href="http://xiao.aichn.cn"><span> 论坛</span></a></div><div class="menus_item"><a class="site-page" href="/about/"><i class="fa-fw fa fa-heart"></i><span> 关于</span></a></div></div><div id="toggle-menu"><a class="site-page"><i class="fas fa-bars fa-fw"></i></a></div></div><div id="aplayer"><script src="/js/APlayer.min.js"></script>            
+            <script src="/js/Meting.min.js"></script>            <meting-js id="6771987564" server="netease" type="playlist" order="random" autoplay="true" preload="auto" list-folded="" fixed="true"></meting-js></div></nav><div id="post-info"><h1 class="post-title">AI 参与证明黎曼猜想：1737 万行代码通过形式化验证</h1><div id="post-meta"><div class="meta-firstline"><span class="post-meta-date"><i class="fa-fw post-meta-icon far fa-calendar-alt"></i><span class="post-meta-label">发表于</span><time datetime="2026-11-30T02:18:18.000Z" title="undefined 2026-11-30 10:18:18">2026-11-30</time></span><span class="post-meta-categories"><span class="post-meta-separator">|</span><i class="fas fa-inbox fa-fw post-meta-icon"></i><a class="post-meta-categories" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/">人工智能</a></span></div><div class="meta-secondline"><span class="post-meta-separator">|</span><span class="post-meta-pv-cv"><i class="far fa-eye fa-fw post-meta-icon"></i><span class="post-meta-label">阅读量:</span><span id="busuanzi_value_page_pv"></span></span></div></div></div></header><main class="layout" id="content-inner"><div id="post"><article class="post-content" id="article-container"><h1 id="AI-参与证明黎曼猜想：1737-万行代码通过形式化验证"><a href="#AI-参与证明黎曼猜想：1737-万行代码通过形式化验证" class="headerlink" title="AI 参与证明黎曼猜想：1737 万行代码通过形式化验证"></a>AI 参与证明黎曼猜想：1737 万行代码通过形式化验证</h1><blockquote>
+<p>11 月 20 日，Anthropic 数学家 Levent Alpöge 宣布与 Claude 合作完成黎曼猜想及广义黎曼猜想的形式化证明。几天后，这套证明通过了社区的独立验证。</p>
+</blockquote>
+<p><em>图1：AI 正在参与前沿数学研究</em></p>
+<p><img src="/../images/AI%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/v2-cf20f915f36b3692a99d3dd74f551029_r.jpg" alt="Current image"></p>
+<h2 id="一、发生了什么"><a href="#一、发生了什么" class="headerlink" title="一、发生了什么"></a>一、发生了什么</h2><p>事情要从 11 月 20 日说起。当天，Alpöge 在个人网站宣布，他与 Claude 合作完成了黎曼猜想及广义黎曼猜想的形式化证明。</p>
+<p>这个项目于 10 月 6 日启动，历时约 41 天：11 月 15 日完成核心证明的最后一步，11 月 16 日将成果扩展至广义黎曼猜想。</p>
+<p>与传统的数学成果发布方式不同，Alpöge 没有提供完整的自然语言论文，而是公开了一份仅有 4 页的说明文档，以及一套规模惊人的 Lean 形式化证明代码：<strong>175187 个 Lean 源文件，约 1737 万行代码</strong>，分成 14 个压缩包对外提供。</p>
+<p>Lean 是一种形式化证明助手，能通过计算机内核检查数学推理是否符合严格的逻辑规则。数学家可以借助它，把定理、定义和推理过程转化为机器能够核验的代码。</p>
+<p>11 月 21 日，Lean 和 Mathlib 社区发布联合声明，表示对这套形式化证明的正确性具有充分信心。MIT 数学家 Andrew Sutherland 也对相关代码进行了独立核验。</p>
+<p>*图2：本次证明的代码量约为 Mathlib 社区库的 7 倍</p>
+<p><img src="/../images/AI%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/810a19d8bc3eb1356bd76be9659902c1fc1f44ee.jpeg@f_auto" alt="img"></p>
+<h2 id="二、怎么验证的"><a href="#二、怎么验证的" class="headerlink" title="二、怎么验证的"></a>二、怎么验证的</h2><p>这次的验证过程，本身就很有代表性。</p>
+<p>这套代码的体量有多大？整个 Mathlib 社区多年积累的数学库总计不过 250 万行，而这份代码库接近它的 7 倍。单人完整复现需要约 100GB 内存和 70GB 硬盘。即便如此，全球仍有数十位独立验证者连夜完成编译，逐字节核验了 8322 个 Mathlib 文件与 378 个依赖缓存，所有人各自导出的原始证明文件哈希值完全一致。</p>
+<p>哈希值一致，意味着大家在不同机器上复现出的是<strong>一字不差的产物</strong>，没有被中途篡改或掉包。</p>
+<p>接下来是公理审计。5 个核心定理仅依赖 propext、Classical.choice、Quot.sound 三条 Lean 标准公理，未引入任何额外假设。最后，验证者把编译结果导出为 61.6GB 的纯数据文件 solution.ndjson，彻底剥离原始源码，送入四套用不同编程语言编写的独立内核交叉核验：</p>
+<ul>
+<li>Rust 编写的 nanoda，动用 80 线程运行 27 分 42 秒，完整接受了导出文件；</li>
+<li>lean4lean 逐一复核全部 175187 个模块，其中 5 个模块触及默认步数上限，调高上限重跑后全部放行；</li>
+<li>官方内核回放工具 leanchecker 对全部 175187 个模块逐一检查，同样零拒绝；</li>
+<li>独立内核 con-leche 在 64 线程下用 3 分 15 秒审完全部 146.8 万条声明，零拒绝。</li>
+</ul>
+<h2 id="三、”25-万页”其实是个玩笑"><a href="#三、”25-万页”其实是个玩笑" class="headerlink" title="三、”25 万页”其实是个玩笑"></a>三、”25 万页”其实是个玩笑</h2><p>这次事件也有一段插曲。</p>
+<p>传播最广的一个细节——“这份证明翻译成人类可读文字将超过 25 万页”——其实是 Alpöge 开的一个玩笑。他后来在社交平台澄清：”超过 25 万页是个玩笑，我只是觉得特别大的数字非常好笑。”</p>
+<p>他还坦承，自己提交的 Lean 代码存在大量冗余和质量问题：”Lean 代码里显然有很多垃圾，虽然它能够编译通过，但所有针对这些垃圾代码的批评都是合理的。”他表示本应在发布前对代码进行整理。</p>
+<p><img src="/../images/AI%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/77c6a7efce1b9d1638f540cdc1801c9d8d5464d9.jpeg@f_auto" alt="img"></p>
+<p>需要区分的是：<strong>代码通过形式化验证，与数学家完成对整套证明思想的理解、同行评议，以及克雷数学研究所正式认可这一成果，仍然是不同层面的事情</strong>。这既是一次技术上的里程碑，也是一场关于 AI 参与科研该如何负责的公开讨论。</p>
+<h2 id="四、比证明本身更重要的事"><a href="#四、比证明本身更重要的事" class="headerlink" title="四、比证明本身更重要的事"></a>四、比证明本身更重要的事</h2><p>除了回应争议，Alpöge 补充了一个很值得琢磨的观点：证明黎曼猜想固然重要，但证明过程中产生的数学思想，更应该服务于更深层的目标——建立更加自然、统一的数学定义和理论框架。</p>
+<p>他说：”我认为黎曼猜想应该是容易的，任何真正的困难，都可能意味着我们目前采用的理论框架还不够好。”这里的”容易”，指的是在合适的理论框架下证明过程有望变得自然简洁，而不是说这道困扰数学界 167 年的难题本身简单。</p>
+<h2 id="五、对-AI-for-Science-的意义"><a href="#五、对-AI-for-Science-的意义" class="headerlink" title="五、对 AI for Science 的意义"></a>五、对 AI for Science 的意义</h2><p>这件事对 AI 辅助科研的启示，可能有两点：</p>
+<ul>
+<li><strong>可验收性正在改变模型进步的方式。</strong> 数学、代码和部分科学计算同时满足两个条件：任务足够困难，结果又能被严格验证。只要有清晰的验证器，模型就能反复生成、测试、修正，一次失败也能变成下一轮改进的反馈。</li>
+<li><strong>AI 的角色在从”助手”变成”合作者”。</strong> 据 Alpöge 透露，研究接近尾声时，Claude 推进论证的速度已经超过了他本人。这既令人兴奋，也提醒我们：AI 参与前沿研究后，如何理解、审核和负责任地发布成果，是个越来越难回避的问题。</li>
+</ul>
+<p>其实这已经不是 Claude 第一次在黎曼猜想相关研究上留痕。早在今年 8 月，就有报道称 Claude 独立完成了一项数学研究，把黎曼 zeta 函数位于临界线上的非平凡零点比例下界从 41.6% 提高到 67.2%。</p>
+<p>1737 万行代码通过验证，是一个节点，而不是终点。</p>
+</article><div class="post-copyright"><div class="post-copyright__author"><span class="post-copyright-meta">文章作者: </span><span class="post-copyright-info"><a href="mailto:undefined">萧宇</a></span></div><div class="post-copyright__type"><span class="post-copyright-meta">文章链接: </span><span class="post-copyright-info"><a href="http://aichn.cn/post/18941.html">http://aichn.cn/post/18941.html</a></span></div><div class="post-copyright__notice"><span class="post-copyright-meta">版权声明: </span><span class="post-copyright-info">本博客所有文章除特别声明外，均采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">CC BY-NC-SA 4.0</a> 许可协议。转载请注明来自 <a href="http://aichn.cn" target="_blank">君子兰萧宇的博客</a>！</span></div></div><div class="tag_share"><div class="post-meta__tag-list"><a class="post-meta__tags" href="/tags/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD-AI-%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3/">-人工智能 -AI -黎曼猜想</a></div><div class="post_share"><div class="social-share" data-image="/../images/AI%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/v2-cf20f915f36b3692a99d3dd74f551029_r.jpg" data-sites="facebook,twitter,wechat,weibo,qq"></div><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/social-share.js/dist/css/share.min.css" media="print" onload="this.media='all'"><script src="https://cdn.jsdelivr.net/npm/social-share.js/dist/js/social-share.min.js" defer></script></div></div><nav class="pagination-post" id="pagination"><div class="prev-post pull-left"><a href="/post/11263.html"><img class="prev-cover" src="/../images/2026%E5%B9%B411%E6%9C%88%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B7%E6%88%98%EF%BC%9AAI%E7%AB%9E%E4%BA%89%E4%BB%8E%E6%9B%B4%E8%81%AA%E6%98%8E%E8%BD%AC%E5%90%91%E6%9B%B4%E4%BE%BF%E5%AE%9C/40e305d9a2d5b241c84d051e285fc11a.jpeg@h_1280" onerror="onerror=null;src='/img/404.jpg'" alt="cover of previous post"><div class="pagination-info"><div class="label">上一篇</div><div class="prev_info">2026年11月大模型混战：AI竞争从&quot;更聪明&quot;转向&quot;更便宜&quot;</div></div></a></div><div class="next-post pull-right"><a href="/post/19844.html"><img class="next-cover" src="/../images/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD-2026%EF%BC%9A%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%80%E5%A7%8B%E8%B5%B0%E8%BF%9B%E9%97%A8%E5%BA%97%E5%92%8C%E5%B7%A5%E5%8E%82/3919af6840cb9b1c3229f173bc7ab4e2_1777470794.9409_868.jpeg" onerror="onerror=null;src='/img/404.jpg'" alt="cover of next post"><div class="pagination-info"><div class="label">下一篇</div><div class="next_info">具身智能 2026：机器人开始走进门店和工厂</div></div></a></div></nav></div><div class="aside-content" id="aside-content"><div class="card-widget card-info"><div class="card-info-avatar is-center"><img class="avatar-img" src="/img/avatar.jpg" onerror="this.onerror=null;this.src='/img/friend_404.gif'" alt="avatar"/><div class="author-info__name">萧宇</div><div class="author-info__description">学而不思则罔，思而不学则殆</div></div><div class="card-info-data"><div class="card-info-data-item is-center"><a href="/archives/"><div class="headline">文章</div><div class="length-num">166</div></a></div><div class="card-info-data-item is-center"><a href="/tags/"><div class="headline">标签</div><div class="length-num">91</div></a></div><div class="card-info-data-item is-center"><a href="/categories/"><div class="headline">分类</div><div class="length-num">35</div></a></div></div><a class="button--animated" id="card-info-btn" href="mailto:rennyshaw@163.com"><i class="fab fa-github"></i><span>联系我</span></a></div><div class="card-widget card-announcement"><div class="item-headline"><i class="fas fa-bullhorn card-announcement-animation"></i><span>公告</span></div><div class="announcement_content">姓名：萧宇 - 座右铭：读万卷书，行万里路 - QQ：164840753 - 手机号：13651208086</div></div><div class="sticky_layout"><div class="card-widget" id="card-toc"><div class="item-headline"><i class="fas fa-stream"></i><span>目录</span></div><div class="toc-content"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#AI-%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737-%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81"><span class="toc-text">AI 参与证明黎曼猜想：1737 万行代码通过形式化验证</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%80%E3%80%81%E5%8F%91%E7%94%9F%E4%BA%86%E4%BB%80%E4%B9%88"><span class="toc-text">一、发生了什么</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%8C%E3%80%81%E6%80%8E%E4%B9%88%E9%AA%8C%E8%AF%81%E7%9A%84"><span class="toc-text">二、怎么验证的</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%B8%89%E3%80%81%E2%80%9D25-%E4%B8%87%E9%A1%B5%E2%80%9D%E5%85%B6%E5%AE%9E%E6%98%AF%E4%B8%AA%E7%8E%A9%E7%AC%91"><span class="toc-text">三、”25 万页”其实是个玩笑</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9B%9B%E3%80%81%E6%AF%94%E8%AF%81%E6%98%8E%E6%9C%AC%E8%BA%AB%E6%9B%B4%E9%87%8D%E8%A6%81%E7%9A%84%E4%BA%8B"><span class="toc-text">四、比证明本身更重要的事</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BA%94%E3%80%81%E5%AF%B9-AI-for-Science-%E7%9A%84%E6%84%8F%E4%B9%89"><span class="toc-text">五、对 AI for Science 的意义</span></a></li></ol></li></ol></div></div><div class="card-widget card-recent-post"><div class="item-headline"><i class="fas fa-history"></i><span>最新文章</span></div><div class="aside-list"><div class="aside-list-item"><a class="thumbnail" href="/post/11263.html" title="2026年11月大模型混战：AI竞争从&quot;更聪明&quot;转向&quot;更便宜&quot;"><img src="/../images/2026%E5%B9%B411%E6%9C%88%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B7%E6%88%98%EF%BC%9AAI%E7%AB%9E%E4%BA%89%E4%BB%8E%E6%9B%B4%E8%81%AA%E6%98%8E%E8%BD%AC%E5%90%91%E6%9B%B4%E4%BE%BF%E5%AE%9C/40e305d9a2d5b241c84d051e285fc11a.jpeg@h_1280" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="2026年11月大模型混战：AI竞争从&quot;更聪明&quot;转向&quot;更便宜&quot;"/></a><div class="content"><a class="title" href="/post/11263.html" title="2026年11月大模型混战：AI竞争从&quot;更聪明&quot;转向&quot;更便宜&quot;">2026年11月大模型混战：AI竞争从&quot;更聪明&quot;转向&quot;更便宜&quot;</a><time datetime="2026-11-30T02:18:18.000Z" title="发表于 2026-11-30 10:18:18">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/post/18941.html" title="AI 参与证明黎曼猜想：1737 万行代码通过形式化验证"><img src="/../images/AI%E5%8F%82%E4%B8%8E%E8%AF%81%E6%98%8E%E9%BB%8E%E6%9B%BC%E7%8C%9C%E6%83%B3%EF%BC%9A1737%E4%B8%87%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%80%9A%E8%BF%87%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/v2-cf20f915f36b3692a99d3dd74f551029_r.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI 参与证明黎曼猜想：1737 万行代码通过形式化验证"/></a><div class="content"><a class="title" href="/post/18941.html" title="AI 参与证明黎曼猜想：1737 万行代码通过形式化验证">AI 参与证明黎曼猜想：1737 万行代码通过形式化验证</a><time datetime="2026-11-30T02:18:18.000Z" title="发表于 2026-11-30 10:18:18">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/post/19844.html" title="具身智能 2026：机器人开始走进门店和工厂"><img src="/../images/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD-2026%EF%BC%9A%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%BC%80%E5%A7%8B%E8%B5%B0%E8%BF%9B%E9%97%A8%E5%BA%97%E5%92%8C%E5%B7%A5%E5%8E%82/3919af6840cb9b1c3229f173bc7ab4e2_1777470794.9409_868.jpeg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="具身智能 2026：机器人开始走进门店和工厂"/></a><div class="content"><a class="title" href="/post/19844.html" title="具身智能 2026：机器人开始走进门店和工厂">具身智能 2026：机器人开始走进门店和工厂</a><time datetime="2026-11-30T02:18:18.000Z" title="发表于 2026-11-30 10:18:18">2026-11-30</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/post/13241.html" title="AI编程不会让程序员失业，但会彻底重构工程师的能力模型：我用AI写了一年代码的真实感受"><img src="/../images/AI%E7%BC%96%E7%A8%8B%E4%B8%8D%E4%BC%9A%E8%AE%A9%E7%A8%8B%E5%BA%8F%E5%91%98%E5%A4%B1%E4%B8%9A%EF%BC%8C%E4%BD%86%E4%BC%9A%E5%BD%BB%E5%BA%95%E9%87%8D%E6%9E%84%E5%B7%A5%E7%A8%8B%E5%B8%88%E7%9A%84%E8%83%BD%E5%8A%9B%E6%A8%A1%E5%9E%8B%EF%BC%9A%E6%88%91%E7%94%A8AI%E5%86%99%E4%BA%86%E4%B8%80%E5%B9%B4%E4%BB%A3%E7%A0%81%E7%9A%84%E7%9C%9F%E5%AE%9E%E6%84%9F%E5%8F%97/26a37aa_engineer_skill_shift.png" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="AI编程不会让程序员失业，但会彻底重构工程师的能力模型：我用AI写了一年代码的真实感受"/></a><div class="content"><a class="title" href="/post/13241.html" title="AI编程不会让程序员失业，但会彻底重构工程师的能力模型：我用AI写了一年代码的真实感受">AI编程不会让程序员失业，但会彻底重构工程师的能力模型：我用AI写了一年代码的真实感受</a><time datetime="2026-11-28T02:18:18.000Z" title="发表于 2026-11-28 10:18:18">2026-11-28</time></div></div><div class="aside-list-item"><a class="thumbnail" href="/post/14362.html" title="我用OpenAI Agents API搭了一个企业级客服Agent：踩过的5个致命坑与优化方案"><img src="/../images/%E6%88%91%E7%94%A8OpenAI-Agents-API%E6%90%AD%E4%BA%86%E4%B8%80%E4%B8%AA%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%AE%A2%E6%9C%8DAgent%EF%BC%9A%E8%B8%A9%E8%BF%87%E7%9A%845%E4%B8%AA%E8%87%B4%E5%91%BD%E5%9D%91%E4%B8%8E%E4%BC%98%E5%8C%96%E6%96%B9%E6%A1%88/123-1795832763961.jpg" onerror="this.onerror=null;this.src='/img/404.jpg'" alt="我用OpenAI Agents API搭了一个企业级客服Agent：踩过的5个致命坑与优化方案"/></a><div class="content"><a class="title" href="/post/14362.html" title="我用OpenAI Agents API搭了一个企业级客服Agent：踩过的5个致命坑与优化方案">我用OpenAI Agents API搭了一个企业级客服Agent：踩过的5个致命坑与优化方案</a><time datetime="2026-11-28T02:18:18.000Z" title="发表于 2026-11-28 10:18:18">2026-11-28</time></div></div></div></div></div></div></main><footer id="footer"><div id="footer-wrap"><div class="copyright">Copyright &copy; 1993 - 2027 By 萧宇</div><div class="framework-info"><span>框架 By </span><a href="http://aichn.cn">Aichn.cn</a><span class="footer-separator">|</span><span>主题 By </span><a href="http://aichn.cn">萧宇的博客</a></div><div class="icp"><a href="https://beian.miit.gov.cn" target="_blank"><img class="lozad" data-src="/img/beian.png" onerror="onerror=null;src='/img/beian.png'" style="padding:0px;vertical-align: text-bottom;"/><span>沪ICP备18015875号</span></a></div></div></footer></div><div id="rightside"><div id="rightside-config-hide"><button id="readmode" type="button" title="阅读模式"><i class="fas fa-book-open"></i></button><button id="darkmode" type="button" title="浅色和深色模式转换"><i class="fas fa-adjust"></i></button><button id="hide-aside-btn" type="button" title="单栏和双栏切换"><i class="fas fa-arrows-alt-h"></i></button></div><div id="rightside-config-show"><button id="rightside_config" type="button" title="设置"><i class="fas fa-cog fa-spin"></i></button><button class="close" id="mobile-toc-button" type="button" title="目录"><i class="fas fa-list-ul"></i></button><button id="go-up" type="button" title="回到顶部"><i class="fas fa-arrow-up"></i></button></div></div><div id="local-search"><div class="search-dialog"><div class="search-dialog__title" id="local-search-title">本地搜索</div><div id="local-input-panel"><div id="local-search-input"><div class="local-search-box"><input class="local-search-box--input" placeholder="搜索文章" type="text"/></div></div></div><hr/><div id="local-search-results"></div><span class="search-close-button"><i class="fas fa-times"></i></span></div><div id="search-mask"></div></div><div><script src="/js/utils.js"></script><script src="/js/main.js"></script><script src="/js/search/local-search.js"></script><div class="js-pjax"><script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script></div></div></body></html>
